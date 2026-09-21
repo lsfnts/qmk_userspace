@@ -37,10 +37,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define F_SCL 800000L
 
 #define EE_HANDS
-#define MATRIX_IO_DELAY 14
 
 #undef DEBOUNCE
-#define DEBOUNCE 10
+#define DEBOUNCE 30
 
 #undef MATRIX_COL_PINS
 #undef MATRIX_ROW_PINS
@@ -60,7 +59,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define EXTRA_SHORT_COMBOS
 
 #define USB_POLLING_INTERVAL_MS 2
-#define NKRO_DEFAULT_ON true
 
 #define NO_MUSIC_MODE
 

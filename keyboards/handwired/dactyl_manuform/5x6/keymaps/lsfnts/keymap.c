@@ -1,16 +1,11 @@
 #include QMK_KEYBOARD_H
-//#include "holds.c"
 #include "combos.c"
-#include "tapdance.c"
-
-//Sabado 12 de marzo
 
 #define _HDRHODIUM 0
 #define _QWERTY 1
 #define _NAV 2
 #define _MOUSE 3
-#define _GUI 4
-#define _NUM 5
+#define _NUM 4
 
 #define NAV MO(_NAV)
 #define MOUSE MO(_MOUSE)
@@ -31,50 +26,32 @@
 #define HOME_I LALT_T(KC_I)
 #define HOME_M RGUI_T(KC_M)
 
+enum custom_keycodes {
+    ENC_MODE = SAFE_RANGE,
+};
 
-
-
-bool lingering = false;
-uint8_t mod_state;
+static bool encoder_alt_mode = false;
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    /*switch (keycode){
-        case KC_BSPC:
-        mod_state = get_mods();
-        {
-        static bool delkey_registered;
-        if (record->event.pressed) {
-            if (mod_state & MOD_MASK_SHIFT) {
-                del_mods(MOD_MASK_SHIFT);
-                register_code(KC_DEL);
-                delkey_registered = true;
-                set_mods(mod_state);
-                return false;
-            }
-        } else {
-            if (delkey_registered) {
-                unregister_code(KC_DEL);
-                delkey_registered = false;
-                return false;
-            }
-        }
-        return true;
-        }
-    }*/
-    return true;
+    switch (keycode) {
+        case ENC_MODE:
+            encoder_alt_mode = record->event.pressed;
+            return false;
+        default:
+            return true;
+    }
 }
-
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_HDRHODIUM] = LAYOUT_5x6(
         KC_ESC , KC_1   , KC_2   , KC_3   , KC_4   , KC_5  ,                         KC_6   , KC_7   , KC_8   , KC_9   , KC_0   ,KC_CAPS,
-        KC_TAB , KC_Z   , KC_B   , KC_H   , KC_G   , KC_QUOT  ,                         KC_COMM, KC_DOT , KC_SLSH, KC_J, KC_X ,KC_DEL,
+        KC_TAB , KC_Z   , KC_B   , KC_H   , KC_G   , KC_NUHS  ,                         KC_COMM, KC_DOT , KC_SLSH, KC_J, KC_X ,KC_DEL,
         SH_OS, HOME_C   , HOME_S , HOME_N , HOME_T , KC_K  ,                         KC_SCLN, HOME_A , HOME_E , HOME_I , HOME_M ,SH_OS,
         KC_GRV, KC_P   , KC_F   , KC_L   , KC_D   , KC_V  ,                         KC_MINS, KC_U   , KC_O   , KC_Y   , KC_W   ,KC_BSLS,
                         TD(L_PAR),KC_EQL,                                                       KC_QUOT, TD(R_PAR),
                                             KC_R,KC_BSPC,                       KC_ENT, KC_SPC,
-                                            NAV,QWERTY,                         RHOD, OSM(MOD_RALT),//layers?
-                                            MOUSE,NUM,                        TG(_GUI), KC_NO
+                                            NAV,QWERTY,                         RHOD, OSM(MOD_RALT),
+                                            MOUSE,NUM,                        QK_REP, ENC_MODE
     ),
     [_QWERTY] = LAYOUT_5x6( 
         KC_ESC , KC_1  , KC_2  , KC_3  , KC_4  , KC_5  ,                         KC_6  , KC_7  , KC_8  , KC_9  , KC_0  ,KC_BSPC,
@@ -107,16 +84,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                   _______,_______,            _______,_______,
                                                   _______,_______,            _______,_______
     ),
-    [_GUI] = LAYOUT_5x6(
-        KC_F12 , KC_F1 , KC_F2 , KC_F3 , KC_F4 , KC_F5 ,                        KC_F6  , KC_F7 , KC_F8 , KC_F9 ,KC_F10 ,KC_F11 ,
-        _______,_______,_______,_______,_______,_______,                        _______,_______,_______,_______,_______,KC_TAB,
-        _______,KC_LEFT,KC_DOWN,KC_UP ,KC_RIGHT,_______,                        _______,KC_LEFT,KC_DOWN,KC_UP ,KC_RIGHT,_______,
-        _______,KC_HOME,KC_PGUP,KC_PGDN,KC_END ,_______,                        _______,KC_HOME,KC_PGUP,KC_PGDN,KC_END ,_______,
-                                                _______,_______,            _______,_______,
-                                                _______,_______,            KC_BSPC ,KC_DEL ,
-                                                _______,_______,            _______,_______,
-                                                _______,_______,            _______,_______
-    ),
     [_NUM] = LAYOUT_5x6(
         _______,_______,_______,_______,_______,_______,                        _______,_______,_______,_______,_______,_______,
         _______,_______,_______,_______,_______,_______,                        _______, KC_7  , KC_8  , KC_9  ,KC_PLUS,KC_LT,
@@ -130,27 +97,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 bool encoder_update_user(uint8_t index, bool clockwise) {
-    uint8_t mods = get_mods();
-    if (index == 0) { /* First encoder */
-        if (clockwise) {
-            if (mods & MOD_MASK_SHIFT){
-                tap_code(KC_DOWN);
-            } else {
-                tap_code(KC_RIGHT);
-            }
+    if (index == 0) { /* First encoder: left/right, or up/down while ENC_MODE is held */
+        if (encoder_alt_mode) {
+            tap_code(clockwise ? KC_DOWN : KC_UP);
         } else {
-            if (mods & MOD_MASK_SHIFT){
-                tap_code(KC_UP);
-            } else {
-                tap_code(KC_LEFT);
-            }
+            tap_code(clockwise ? KC_RIGHT : KC_LEFT);
         }
-    } else if (index == 1) { /* Second encoder */
-        if (clockwise) {
-            tap_code(KC_VOLU);
-        } else {
-            tap_code(KC_VOLD);
-        }
+    } else if (index == 1) { /* Second encoder: volume */
+        tap_code(clockwise ? KC_VOLU : KC_VOLD);
     }
     return false;
 }
@@ -198,9 +152,3 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
             return false;
     }
 }
-
-/*void matrix_scan_user(void) {
-    if(lingering) {
-        lingering = linger_keys();
-    }
-}*/
