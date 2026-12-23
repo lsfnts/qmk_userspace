@@ -1,5 +1,4 @@
 #include QMK_KEYBOARD_H
-#include "combos.c"
 
 #define _HDRHODIUM 0
 #define _QWERTY 1
@@ -45,15 +44,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_HDRHODIUM] = LAYOUT_5x6(
         KC_ESC , KC_1   , KC_2   , KC_3   , KC_4   , KC_5  ,                         KC_6   , KC_7   , KC_8   , KC_9   , KC_0   ,KC_CAPS,
-        KC_TAB , KC_Z   , KC_B   , KC_H   , KC_G   , KC_NUHS  ,                         KC_COMM, KC_DOT , KC_SLSH, KC_J, KC_X ,KC_DEL,
-        SH_OS, HOME_C   , HOME_S , HOME_N , HOME_T , KC_K  ,                         KC_SCLN, HOME_A , HOME_E , HOME_I , HOME_M ,SH_OS,
-        KC_GRV, KC_P   , KC_F   , KC_L   , KC_D   , KC_V  ,                         KC_MINS, KC_U   , KC_O   , KC_Y   , KC_W   ,KC_BSLS,
-                        TD(L_PAR),KC_EQL,                                                       KC_QUOT, TD(R_PAR),
+        KC_TAB , KC_Z   , KC_F   , KC_H   , KC_G   , KC_Q  ,                         KC_SCLN, KC_DOT , KC_SLSH, KC_J, KC_X ,KC_DEL,
+        SH_OS, HOME_C   , HOME_S , HOME_N , HOME_T , KC_K  ,                         KC_COMM, HOME_A , HOME_E , HOME_I , HOME_M ,SH_OS,
+        KC_GRV, KC_P   , KC_B   , KC_L   , KC_D   , KC_V  ,                         KC_MINS, KC_U   , KC_O   , KC_Y   , KC_W   ,KC_BSLS,
+                        KC_LPRN,KC_EQL,                                                         KC_QUOT, KC_RPRN,
                                             KC_R,KC_BSPC,                       KC_ENT, KC_SPC,
-                                            NAV,QWERTY,                         RHOD, OSM(MOD_RALT),
-                                            MOUSE,NUM,                        QK_REP, ENC_MODE
+                                            NAV,QWERTY,                         KC_MUTE, OSM(MOD_RALT),
+                                            MOUSE,NUM,                        NUM, ENC_MODE
     ),
-    [_QWERTY] = LAYOUT_5x6( 
+    [_QWERTY] = LAYOUT_5x6(
         KC_ESC , KC_1  , KC_2  , KC_3  , KC_4  , KC_5  ,                         KC_6  , KC_7  , KC_8  , KC_9  , KC_0  ,KC_BSPC,
         KC_P, KC_Q  , KC_W  , KC_E  , KC_R  , KC_T  ,                         KC_Y  , KC_U  , KC_I  , KC_O  , KC_P  ,KC_MINS,
         KC_SCLN,KC_A, KC_S  , KC_D  , KC_F  , KC_G  ,                         KC_H  , KC_J  , KC_K  , KC_L  ,KC_SCLN,KC_QUOT,
@@ -76,7 +75,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [_MOUSE] = LAYOUT_5x6(
         KC_F12 , KC_F1 , KC_F2 , KC_F3 , KC_F4 , KC_F5 ,                        KC_F6  , KC_F7 , KC_F8 , KC_F9 ,KC_F10 ,KC_F11 ,
-        _______,_______,_______,_______,_______,_______,                        _______,MS_BTN3,MS_UP,MS_BTN4,MS_BTN5,MS_BTN6,
+        _______,_______,_______,_______,_______,_______,                        _______,MS_BTN3,MS_BTN4,MS_BTN5,MS_BTN6,_______,
         _______,_______,MS_ACL0,MS_ACL1,MS_ACL2,_______,                        _______,MS_LEFT,MS_DOWN,MS_UP,MS_RGHT,_______,
         _______,_______,_______,_______,_______,_______,                        _______,MS_WHLL,MS_WHLD,MS_WHLU,MS_WHLR,_______,
                         _______,_______,                                                        _______,_______,
@@ -86,9 +85,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [_NUM] = LAYOUT_5x6(
         _______,_______,_______,_______,_______,_______,                        _______,_______,_______,_______,_______,_______,
-        _______,_______,_______,_______,_______,_______,                        _______, KC_7  , KC_8  , KC_9  ,KC_PLUS,KC_LT,
-        _______,_______,_______,_______,_______,_______,                        _______, KC_4  , KC_5  , KC_6  ,KC_ASTR,KC_MINS,
-        _______,_______,_______,_______,_______,_______,                        _______, KC_1  , KC_2  , KC_3  ,KC_EQL,KC_GT,
+        _______,KC_TILD,KC_LBRC,KC_RBRC,KC_AMPR,KC_PIPE,                        _______, KC_7  , KC_8  , KC_9  ,KC_PLUS,KC_LT,
+        _______,KC_EXLM,KC_LCBR,KC_RCBR,KC_UNDS,KC_HASH,                        _______, KC_4  , KC_5  , KC_6  ,KC_ASTR,KC_MINS,
+        _______,KC_AT  ,KC_DLR ,KC_DQUO,KC_COLN,KC_PERC,                        _______, KC_1  , KC_2  , KC_3  ,KC_EQL,KC_GT,
                         _______,_______,                                                         _______,_______,
                                                 _______,_______,            _______, KC_0  ,
                                                 _______,_______,            _______,_______,

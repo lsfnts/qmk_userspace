@@ -17,29 +17,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-#undef MANUFACTURER 
+#undef MANUFACTURER
 #define MANUFACTURER "lsfnts"
 
-#undef RGB_DI_PIN
-#undef RGBLED_NUM
 #undef SOFT_SERIAL_PIN
 #undef LOCKING_SUPPORT_ENABLE
 #undef LOCKING_RESYNC_ENABLE
-#undef MOUSEKEY_INTERVAL
-#undef MOUSEKEY_DELAY
-#undef MOUSEKEY_TIME_TO_MAX
-#undef MOUSEKEY_MAX_SPEED
-#undef MOUSEKEY_WHEEL_DELAY
 
 #define MK_COMBINED
 
 #define USE_I2C
-#define F_SCL 800000L
+#define F_SCL 400000L
 
 #define EE_HANDS
 
 #undef DEBOUNCE
-#define DEBOUNCE 30
+#define DEBOUNCE 15
 
 #undef MATRIX_COL_PINS
 #undef MATRIX_ROW_PINS
@@ -52,15 +45,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //#define DEBUG_MATRIX_SCAN_RATE
 
 #define TAPPING_TERM 320
-#define TAPPING_TERM_PER_KEY
-
-#define QMK_KEYS_PER_SCAN 2
-
-#define EXTRA_SHORT_COMBOS
-
-#define USB_POLLING_INTERVAL_MS 2
-
-#define NO_MUSIC_MODE
 
 #define LAYER_STATE_8BIT
 
@@ -76,10 +60,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #define FLOW_TAP_TERM 80
 #define QUICK_TAP_TERM 0
-#define PERMISSIVE_HOLD
 #define PERMISSIVE_HOLD_PER_KEY
-#define MODS_TO_NEUTRALIZE { MOD_BIT(KC_LEFT_ALT), MOD_BIT(KC_LEFT_GUI), MOD_BIT(KC_RIGHT_GUI), MOD_BIT(KC_LEFT_CTRL)|MOD_BIT(KC_LEFT_SHIFT) }
-#define DUMMY_MOD_NEUTRALIZER_KEYCODE KC_F18
 #define ONESHOT_TIMEOUT 3000
 
 #define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
